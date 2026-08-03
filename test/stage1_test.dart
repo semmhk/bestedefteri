@@ -7,6 +7,8 @@ import 'package:beste_defteri/data/repositories/recording_repository.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
   group('NoteMapper', () {
     test('serializes and deserializes DetectedNote correctly', () {
       const note = DetectedNote(
