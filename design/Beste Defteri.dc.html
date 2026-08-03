@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics><meta name="design_doc_mode" content="canvas"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet"><style>
+html,body{margin:0;padding:0;background:#0b0a09;font-family:Archivo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}
+a{color:#ffb224;text-decoration:none}
+a:hover{color:#ffc65c}
+button{font-family:inherit;cursor:pointer;border:0;background:none;padding:0;color:inherit}
+textarea,input{font-family:inherit}
+::-webkit-scrollbar{width:0;height:0}
+@keyframes omWave{0%{transform:scaleY(.22)}100%{transform:scaleY(1)}}
+@keyframes omPulse{0%{box-shadow:0 0 0 0 rgba(255,178,36,.45)}100%{box-shadow:0 0 0 26px rgba(255,178,36,0)}}
+@keyframes omBlink{0%,100%{opacity:1}50%{opacity:.25}}
+</style></helmet>
+
+<section id="t1" style="padding:44px 48px 40px">
+<div style="display:flex;align-items:baseline;gap:10px;margin:0 0 6px">
+<a href="#t1" style="font:600 10px 'IBM Plex Mono',monospace;padding:4px 8px;background:#ffb224;color:#1a1200;border-radius:4px">1</a>
+<span style="font:600 14px Archivo,sans-serif;color:#f4f1ea">Beste Defteri &mdash; karanlık stüdyo</span>
+</div>
+<p style="margin:0 0 26px;max-width:720px;font:400 12.5px/1.65 Archivo,sans-serif;color:#8b847b">Varsayımlar: tek elle, gitar kucakta, karanlık odada kullanılıyor &mdash; o yüzden kayıt her ekranda bir dokunuş uzakta ve arayüz koyu. Ton amber çünkü gece gözü yormuyor. <a href="#1a">1a</a> tıklanabilir prototip: kartlara, kayıt tuşuna, sekmelere, akor kartlarına ve alt menüye bas. <a href="#1b">1b</a> ve <a href="#1c">1c</a> aynı içeriğin cesur alternatifleri.</p>
+
+<div style="display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start">
+
+<div id="1a" style="display:flex;flex-direction:column;gap:10px;flex:none">
+<div style="display:flex;align-items:baseline;gap:8px;font:400 11.5px Archivo,sans-serif;color:#8b847b"><a href="#1a" style="font:600 10.5px 'IBM Plex Mono',monospace;padding:3px 7px;background:#241f19;color:#ffb224;border-radius:5px">1a</a>Ana yön &mdash; çalışan prototip (7 ekran)</div>
+<x-import component-from-global-scope="AndroidDevice" from="./android-frame.jsx" dark="{{ true }}" hint-size="412px,892px">
+
+<div style="height:100%;position:relative;display:flex;flex-direction:column;background:#100f0e;color:#f4f1ea;overflow:hidden">
+
+<sc-if value="{{ isDefter }}" hint-placeholder-val="{{ true }}">
+<div style="padding:18px 20px 12px;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;align-items:flex-end;justify-content:space-between">
+<div>
+<div style="font:500 10.5px 'IBM Plex Mono',monospace;letter-spacing:.14em;color:#ffb224;text-transform:uppercase">Beste defteri</div>
+<div style="font:700 26px/1.15 Archivo,sans-serif;margin-top:4px">Bu hafta 7 fikir</div>
+</div>
+<div style="width:40px;height:40px;border-radius:50%;background:#1e1c19;border:1px solid #302c26;display:grid;place-items:center;font:600 13px 'IBM Plex Mono',monospace;color:#a09a90">E</div>
+</div>
+<div style="display:flex;gap:8px;overflow:auto;padding-bottom:2px">
+<sc-for list="{{ filters }}" as="f" hint-placeholder-count="4">
+<button onClick="{{ f.on }}" style="flex:none;padding:7px 13px;border-radius:100px;border:1px solid {{ f.bd }};background:{{ f.bg }};color:{{ f.fg }};font:500 12px Archivo,sans-serif">{{ f.name }}</button>
+</sc-for>
+</div>
+</div>
+<div style="flex:1;overflow:auto;padding:0 20px 96px;display:flex;flex-direction:column;gap:10px">
+<sc-for list="{{ ideas }}" as="c" hint-placeholder-count="4">
+<button onClick="{{ c.open }}" style="text-align:left;background:#1a1817;border:1px solid #2a2622;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:11px" style-hover="border-color:#4a423a;background:#1e1c1a">
+<div style="display:flex;align-items:center;gap:10px">
+<div style="min-width:34px;height:34px;border-radius:9px;background:#241f19;display:grid;place-items:center;font:600 12.5px 'IBM Plex Mono',monospace;color:#ffb224">{{ c.key }}</div>
+<div style="flex:1;min-width:0">
+<div style="font:600 14.5px Archivo,sans-serif;color:#f4f1ea">{{ c.title }}</div>
+<div style="font:400 11.5px Archivo,sans-serif;color:#7d766d;margin-top:2px">{{ c.meta }}</div>
+</div>
+<div style="font:500 11.5px 'IBM Plex Mono',monospace;color:#a09a90">{{ c.dur }}</div>
+</div>
+<div style="height:30px;display:flex;align-items:center">{{ c.wave }}</div>
+<div style="display:flex;gap:6px">
+<sc-for list="{{ c.tags }}" as="t" hint-placeholder-count="2">
+<span style="font:500 10.5px 'IBM Plex Mono',monospace;letter-spacing:.04em;color:#8b847b;background:#221f1c;border-radius:5px;padding:3px 7px">{{ t }}</span>
+</sc-for>
+</div>
+</button>
+</sc-for>
+<div style="font:400 11px/1.6 Archivo,sans-serif;color:#5f594f;text-align:center;padding:10px 20px 0">Defterin başı &mdash; ilk fikrin 4 Mart&rsquo;ta kaydedildi</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isKayit }}">
+<div style="flex:1;display:flex;flex-direction:column;padding:22px 20px 26px">
+<div style="display:flex;align-items:center;justify-content:space-between">
+<button onClick="{{ goDefter }}" style="font:500 12.5px Archivo,sans-serif;color:#8b847b">Vazgeç</button>
+<div style="display:flex;align-items:center;gap:7px;font:500 11px 'IBM Plex Mono',monospace;color:#ff6b4a"><span style="width:8px;height:8px;border-radius:50%;background:#ff6b4a;animation:omBlink 1.1s infinite"></span>KAYITTA</div>
+<button onClick="{{ toggleMetro }}" style="font:500 12.5px 'IBM Plex Mono',monospace;color:{{ metroFg }}">{{ bpm }} bpm</button>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:26px">
+<div style="font:600 54px/1 'IBM Plex Mono',monospace;letter-spacing:-.02em;color:#f4f1ea">{{ recTime }}</div>
+<div style="width:100%;height:120px;display:grid;place-items:center;background:#161412;border-radius:16px;border:1px solid #2a2622;overflow:hidden">{{ liveWave }}</div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:8px">
+<div style="font:400 12.5px Archivo,sans-serif;color:#7d766d">dinliyorum&hellip;</div>
+<div style="display:flex;align-items:center;gap:10px;padding:9px 16px;border-radius:100px;background:#241f19;border:1px solid #3b3226">
+<span style="font:600 15px 'IBM Plex Mono',monospace;color:#ffb224">A minör</span>
+<span style="font:400 11.5px Archivo,sans-serif;color:#8b847b">tespit edildi &middot; %92</span>
+</div>
+</div>
+</div>
+<div style="display:flex;align-items:center;justify-content:center;gap:34px">
+<button onClick="{{ noop }}" style="width:52px;height:52px;border-radius:50%;background:#1a1817;border:1px solid #2a2622;display:grid;place-items:center;font:500 10.5px 'IBM Plex Mono',monospace;color:#8b847b">ÜST</button>
+<button onClick="{{ stopRec }}" style="width:84px;height:84px;border-radius:50%;background:#ffb224;display:grid;place-items:center;animation:omPulse 1.8s infinite">
+<div style="width:26px;height:26px;border-radius:5px;background:#1a1200"></div>
+</button>
+<button onClick="{{ noop }}" style="width:52px;height:52px;border-radius:50%;background:#1a1817;border:1px solid #2a2622;display:grid;place-items:center;font:500 10.5px 'IBM Plex Mono',monospace;color:#8b847b">ISLIK</button>
+</div>
+<div style="text-align:center;font:400 11px Archivo,sans-serif;color:#5f594f;margin-top:14px">Durdurunca tabı otomatik çıkarırım</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isTab }}">
+<div style="padding:16px 20px 10px;display:flex;flex-direction:column;gap:14px;border-bottom:1px solid #221f1c">
+<div style="display:flex;align-items:center;gap:12px">
+<button onClick="{{ goDefter }}" style="font:400 20px Archivo,sans-serif;color:#8b847b;line-height:1">&larr;</button>
+<div style="flex:1;min-width:0">
+<div style="font:600 17px Archivo,sans-serif">Yağmurdan Önce</div>
+<div style="font:400 11.5px Archivo,sans-serif;color:#7d766d">A minör &middot; 84 bpm &middot; 4/4 &middot; 8 ölçü</div>
+</div>
+<button onClick="{{ openExport }}" style="padding:8px 13px;border-radius:9px;background:#241f19;border:1px solid #3b3226;font:500 12px Archivo,sans-serif;color:#ffb224">Paylaş</button>
+</div>
+<div style="display:flex;gap:4px;background:#1a1817;border:1px solid #2a2622;border-radius:10px;padding:4px">
+<sc-for list="{{ tabViews }}" as="v" hint-placeholder-count="3">
+<button onClick="{{ v.on }}" style="flex:1;padding:8px 0;border-radius:7px;background:{{ v.bg }};color:{{ v.fg }};font:600 12.5px Archivo,sans-serif">{{ v.name }}</button>
+</sc-for>
+</div>
+</div>
+<div style="flex:1;overflow:auto;padding:16px 20px 100px;display:flex;flex-direction:column;gap:16px">
+
+<div style="background:#1a1817;border:1px solid #2a2622;border-radius:13px;padding:13px 14px;display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;align-items:center;justify-content:space-between">
+<div style="font:500 10.5px 'IBM Plex Mono',monospace;letter-spacing:.12em;color:#7d766d">AKOR HARİTASI</div>
+<button onClick="{{ openChords }}" style="font:500 11.5px Archivo,sans-serif;color:#ffb224">{{ chordSetName }} &middot; değiştir</button>
+</div>
+<div style="display:flex;gap:5px">
+<sc-for list="{{ chordMap }}" as="ch" hint-placeholder-count="8">
+<div style="flex:1;min-width:0;background:#241f19;border-radius:7px;padding:8px 2px;text-align:center">
+<div style="font:600 12.5px 'IBM Plex Mono',monospace;color:#ffb224;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ ch.name }}</div>
+<div style="font:400 9px 'IBM Plex Mono',monospace;color:#6b645b;margin-top:3px">{{ ch.n }}</div>
+</div>
+</sc-for>
+</div>
+</div>
+
+<sc-if value="{{ viewTab }}" hint-placeholder-val="{{ true }}">
+<div style="background:#1a1817;border:1px solid #2a2622;border-radius:13px;padding:16px 12px;display:flex;flex-direction:column;gap:22px">
+<sc-for list="{{ tabSystems }}" as="sys" hint-placeholder-count="2">
+<div style="display:flex;flex-direction:column;gap:1px">
+<sc-for list="{{ sys.rows }}" as="row" hint-placeholder-count="6">
+<div style="display:flex;align-items:center;gap:6px">
+<div style="width:11px;font:500 11px 'IBM Plex Mono',monospace;color:#5f594f">{{ row.label }}</div>
+<div style="flex:1;display:flex;background:linear-gradient(#332f29,#332f29) center/100% 1px no-repeat">
+<sc-for list="{{ row.cells }}" as="cell" hint-placeholder-count="16">
+<div style="flex:1;height:23px;display:grid;place-items:center">
+<sc-if value="{{ cell.has }}">
+<span style="background:#1a1817;padding:0 3px;font:600 13px 'IBM Plex Mono',monospace;color:#ffb224">{{ cell.f }}</span>
+</sc-if>
+</div>
+</sc-for>
+</div>
+</div>
+</sc-for>
+<div style="display:flex;gap:0;padding-left:17px;margin-top:5px">
+<sc-for list="{{ sys.bars }}" as="b" hint-placeholder-count="4">
+<div style="flex:1;font:400 9.5px 'IBM Plex Mono',monospace;color:#4f4941;border-left:1px solid #2a2622;padding-left:4px">{{ b }}</div>
+</sc-for>
+</div>
+</div>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{ viewNota }}">
+<div style="background:#1a1817;border:1px solid #2a2622;border-radius:13px;padding:20px 14px;display:flex;gap:2px;align-items:stretch">
+<sc-for list="{{ notaCols }}" as="col" hint-placeholder-count="11">
+<div style="flex:1;display:flex;flex-direction:column">
+<sc-for list="{{ col.slots }}" as="s" hint-placeholder-count="13">
+<div style="height:8px;position:relative;display:grid;place-items:center">
+<sc-if value="{{ s.line }}"><div style="position:absolute;left:0;right:0;height:1px;background:#332f29"></div></sc-if>
+<sc-if value="{{ s.note }}"><div style="position:relative;width:11px;height:8px;border-radius:50%;background:#ffb224"></div></sc-if>
+</div>
+</sc-for>
+</div>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{ viewFret }}">
+<div style="background:#1a1817;border:1px solid #2a2622;border-radius:13px;padding:16px 12px;display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;border-left:3px solid #a09a90">
+<div style="flex:1;display:flex;flex-direction:column">
+<sc-for list="{{ fbRows }}" as="row" hint-placeholder-count="6">
+<div style="display:flex;background:linear-gradient(#3a352e,#3a352e) center/100% 1px no-repeat">
+<sc-for list="{{ row.cells }}" as="cell" hint-placeholder-count="13">
+<div style="flex:1;height:26px;display:grid;place-items:center;border-right:1px solid #2a2622">
+<sc-if value="{{ cell.on }}">
+<div style="width:19px;height:19px;border-radius:50%;background:#ffb224;display:grid;place-items:center;font:600 10px 'IBM Plex Mono',monospace;color:#1a1200">{{ cell.fret }}</div>
+</sc-if>
+</div>
+</sc-for>
+</div>
+</sc-for>
+</div>
+</div>
+<div style="font:400 11px Archivo,sans-serif;color:#6b645b">Melodinin 5. pozisyondaki parmak yerleşimi &middot; A doğal minör</div>
+</div>
+</sc-if>
+
+<div style="display:flex;gap:9px">
+<button onClick="{{ togglePlay }}" style="flex:1;padding:14px;border-radius:12px;background:#ffb224;color:#1a1200;font:600 14px Archivo,sans-serif">{{ playLabel }}</button>
+<button onClick="{{ goKatman }}" style="flex:1;padding:14px;border-radius:12px;background:#1e1c19;border:1px solid #302c26;color:#f4f1ea;font:600 14px Archivo,sans-serif">Katman ekle</button>
+</div>
+<div style="font:400 11.5px/1.6 Archivo,sans-serif;color:#5f594f">Tab otomatik çıkarıldı &middot; şüpheli 2 nota <a href="#1a">gözden geçir</a></div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isKatman }}">
+<div style="padding:16px 20px 12px;display:flex;align-items:center;gap:12px;border-bottom:1px solid #221f1c">
+<button onClick="{{ goTab }}" style="font:400 20px Archivo,sans-serif;color:#8b847b;line-height:1">&larr;</button>
+<div style="flex:1">
+<div style="font:600 17px Archivo,sans-serif">Stüdyo</div>
+<div style="font:400 11.5px Archivo,sans-serif;color:#7d766d">Yağmurdan Önce &middot; 4 katman</div>
+</div>
+<div style="font:500 12px 'IBM Plex Mono',monospace;color:#a09a90">{{ posLabel }}</div>
+</div>
+<div style="flex:1;overflow:auto;padding:14px 0 100px;display:flex;flex-direction:column;gap:14px">
+<div style="position:relative;padding:0 16px">
+<div style="display:flex;padding-left:88px;gap:0;margin-bottom:6px">
+<sc-for list="{{ ruler }}" as="r" hint-placeholder-count="8">
+<div style="flex:1;font:400 9.5px 'IBM Plex Mono',monospace;color:#4f4941;border-left:1px solid #2a2622;padding-left:3px">{{ r }}</div>
+</sc-for>
+</div>
+<div style="display:flex;flex-direction:column;gap:6px">
+<sc-for list="{{ tracks }}" as="tr" hint-placeholder-count="4">
+<div style="display:flex;align-items:center;gap:8px">
+<button onClick="{{ tr.toggle }}" style="width:80px;flex:none;text-align:left;padding:7px 8px;border-radius:8px;background:#1a1817;border:1px solid #2a2622">
+<div style="font:600 11.5px Archivo,sans-serif;color:{{ tr.labelFg }};white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ tr.name }}</div>
+<div style="font:400 9.5px 'IBM Plex Mono',monospace;color:#6b645b;margin-top:1px">{{ tr.inst }}</div>
+</button>
+<div style="flex:1;display:flex;height:38px;background:#151312;border-radius:7px;overflow:hidden;color:{{ tr.color }}">
+<sc-for list="{{ tr.cells }}" as="c" hint-placeholder-count="16">
+<div style="flex:1;display:grid;place-items:center">
+<sc-if value="{{ c.on }}"><div style="width:100%;height:26px;background:currentColor;opacity:.9"></div></sc-if>
+</div>
+</sc-for>
+</div>
+</div>
+</sc-for>
+</div>
+<div style="position:absolute;top:0;bottom:0;left:{{ playheadLeft }};width:2px;background:#ff6b4a;pointer-events:none"></div>
+</div>
+<div style="margin:0 16px;background:#1a1817;border:1px solid #2a2622;border-radius:13px;padding:13px 14px;display:flex;flex-direction:column;gap:11px">
+<div style="font:500 10.5px 'IBM Plex Mono',monospace;letter-spacing:.12em;color:#7d766d">SEÇİLİ: PAD &middot; ATMOSFER</div>
+<div style="display:flex;gap:7px">
+<sc-for list="{{ tools }}" as="t" hint-placeholder-count="4">
+<button onClick="{{ t.on }}" style="flex:1;padding:10px 0;border-radius:9px;background:{{ t.bg }};color:{{ t.fg }};border:1px solid {{ t.bd }};font:500 11.5px Archivo,sans-serif">{{ t.name }}</button>
+</sc-for>
+</div>
+<div style="display:flex;align-items:center;gap:12px">
+<span style="font:400 11px Archivo,sans-serif;color:#7d766d;width:34px">Ses</span>
+<div style="flex:1;height:4px;border-radius:2px;background:#2a2622;position:relative">
+<div style="position:absolute;left:0;top:0;bottom:0;width:68%;background:#ffb224;border-radius:2px"></div>
+<div style="position:absolute;left:68%;top:-6px;width:16px;height:16px;border-radius:50%;background:#f4f1ea;transform:translateX(-50%)"></div>
+</div>
+<span style="font:500 11px 'IBM Plex Mono',monospace;color:#a09a90;width:32px;text-align:right">-6 dB</span>
+</div>
+</div>
+<div style="display:flex;gap:9px;margin:0 16px">
+<button onClick="{{ togglePlay }}" style="flex:1;padding:14px;border-radius:12px;background:#ffb224;color:#1a1200;font:600 14px Archivo,sans-serif">{{ playLabel }}</button>
+<button onClick="{{ goPad }}" style="flex:1;padding:14px;border-radius:12px;background:#1e1c19;border:1px solid #302c26;font:600 14px Archivo,sans-serif;color:#f4f1ea">Pad çal</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isPad }}">
+<div style="padding:16px 20px 12px;display:flex;align-items:center;gap:12px;border-bottom:1px solid #221f1c">
+<button onClick="{{ goKatman }}" style="font:400 20px Archivo,sans-serif;color:#8b847b;line-height:1">&larr;</button>
+<div style="flex:1">
+<div style="font:600 17px Archivo,sans-serif">Enstrüman ekle</div>
+<div style="font:400 11.5px Archivo,sans-serif;color:#7d766d">A minöre kilitli &middot; yanlış nota yok</div>
+</div>
+</div>
+<div style="flex:1;overflow:auto;padding:14px 20px 100px;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;gap:8px;overflow:auto">
+<sc-for list="{{ insts }}" as="i" hint-placeholder-count="5">
+<button onClick="{{ i.on }}" style="flex:none;padding:9px 14px;border-radius:100px;background:{{ i.bg }};color:{{ i.fg }};border:1px solid {{ i.bd }};font:500 12px Archivo,sans-serif">{{ i.name }}</button>
+</sc-for>
+</div>
+<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px">
+<sc-for list="{{ pads }}" as="p" hint-placeholder-count="12">
+<button onClick="{{ p.on }}" style="aspect-ratio:1;border-radius:12px;background:{{ p.bg }};border:1px solid {{ p.bd }};display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;padding:9px">
+<span style="font:600 14px 'IBM Plex Mono',monospace;color:{{ p.fg }}">{{ p.note }}</span>
+<span style="font:400 9.5px 'IBM Plex Mono',monospace;color:#6b645b">{{ p.deg }}</span>
+</button>
+</sc-for>
+</div>
+<div style="display:flex;height:96px;gap:2px;background:#1a1817;border:1px solid #2a2622;border-radius:12px;padding:8px">
+<sc-for list="{{ keys }}" as="k" hint-placeholder-count="14">
+<button onClick="{{ k.on }}" style="flex:{{ k.flex }};border-radius:0 0 5px 5px;background:{{ k.bg }};border:1px solid #100f0e;display:flex;align-items:flex-end;justify-content:center;padding-bottom:5px;font:500 9px 'IBM Plex Mono',monospace;color:{{ k.fg }}">{{ k.label }}</button>
+</sc-for>
+</div>
+<button onClick="{{ goKatman }}" style="padding:14px;border-radius:12px;background:#ffb224;color:#1a1200;font:600 14px Archivo,sans-serif">Kaydı katman olarak ekle</button>
+</div>
+</sc-if>
+
+<sc-if value="{{ isSoz }}">
+<div style="padding:16px 20px 12px;display:flex;align-items:center;gap:12px;border-bottom:1px solid #221f1c">
+<button onClick="{{ goTab }}" style="font:400 20px Archivo,sans-serif;color:#8b847b;line-height:1">&larr;</button>
+<div style="flex:1">
+<div style="font:600 17px Archivo,sans-serif">Söz</div>
+<div style="font:400 11.5px Archivo,sans-serif;color:#7d766d">Akorlar melodiye hizalı</div>
+</div>
+<button onClick="{{ openExport }}" style="font:500 12px Archivo,sans-serif;color:#ffb224">Paylaş</button>
+</div>
+<div style="flex:1;overflow:auto;padding:16px 20px 100px;display:flex;flex-direction:column;gap:16px">
+<div style="background:#1a1817;border:1px solid #2a2622;border-radius:13px;padding:16px 14px;display:flex;flex-direction:column;gap:14px">
+<sc-for list="{{ lyricLines }}" as="l" hint-placeholder-count="4">
+<div>
+<div style="font:600 12px 'IBM Plex Mono',monospace;color:#ffb224;white-space:pre;letter-spacing:.02em">{{ l.chords }}</div>
+<div style="font:400 15px/1.45 Archivo,sans-serif;color:#f4f1ea;white-space:pre-wrap">{{ l.text }}</div>
+<div style="font:400 9.5px 'IBM Plex Mono',monospace;color:#4f4941;margin-top:3px">{{ l.syl }} hece</div>
+</div>
+</sc-for>
+</div>
+<div style="background:#161412;border:1px dashed #332f29;border-radius:13px;padding:12px">
+<textarea value="{{ draft }}" onChange="{{ setDraft }}" placeholder="Yeni satır yaz&hellip;" style="width:100%;height:76px;resize:none;background:transparent;border:0;outline:none;color:#f4f1ea;font:400 15px/1.45 Archivo,sans-serif"></textarea>
+<div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px">
+<span style="font:400 10.5px 'IBM Plex Mono',monospace;color:#5f594f">{{ draftSyl }} hece</span>
+<button onClick="{{ noop }}" style="font:500 11.5px Archivo,sans-serif;color:#ffb224">Melodiye oturt</button>
+</div>
+</div>
+<button onClick="{{ startRec }}" style="display:flex;align-items:center;gap:11px;background:#1a1817;border:1px solid #2a2622;border-radius:13px;padding:13px 14px;text-align:left">
+<div style="width:34px;height:34px;border-radius:50%;background:#241f19;display:grid;place-items:center;font:400 14px Archivo,sans-serif;color:#ffb224">&#9679;</div>
+<div style="flex:1">
+<div style="font:600 13.5px Archivo,sans-serif">Sesli not bırak</div>
+<div style="font:400 11px Archivo,sans-serif;color:#7d766d">Mırıldan, sözü sonra yazarsın</div>
+</div>
+</button>
+</div>
+</sc-if>
+
+<sc-if value="{{ sheetChords }}">
+<div style="position:absolute;inset:0;background:rgba(8,7,6,.72);display:flex;flex-direction:column;justify-content:flex-end">
+<button onClick="{{ closeSheet }}" style="flex:1"></button>
+<div style="background:#1a1817;border-top:1px solid #302c26;border-radius:20px 20px 0 0;padding:18px 20px 24px;display:flex;flex-direction:column;gap:13px">
+<div style="width:40px;height:4px;border-radius:2px;background:#3a352e;align-self:center"></div>
+<div>
+<div style="font:600 17px Archivo,sans-serif">Akorları değiştir</div>
+<div style="font:400 11.5px Archivo,sans-serif;color:#7d766d;margin-top:2px">Aynı melodi, farklı duygu</div>
+</div>
+<sc-for list="{{ chordSets }}" as="s" hint-placeholder-count="4">
+<button onClick="{{ s.on }}" style="text-align:left;background:{{ s.bg }};border:1px solid {{ s.bd }};border-radius:12px;padding:12px 13px;display:flex;flex-direction:column;gap:8px">
+<div style="display:flex;align-items:center;gap:8px;width:100%">
+<div style="font:600 13.5px Archivo,sans-serif;color:{{ s.fg }};flex:1">{{ s.name }}</div>
+<div style="font:400 11px Archivo,sans-serif;color:#7d766d">{{ s.mood }}</div>
+</div>
+<div style="font:500 12px 'IBM Plex Mono',monospace;color:#a09a90;letter-spacing:.02em">{{ s.line }}</div>
+</button>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ sheetExport }}">
+<div style="position:absolute;inset:0;background:rgba(8,7,6,.72);display:flex;flex-direction:column;justify-content:flex-end">
+<button onClick="{{ closeSheet }}" style="flex:1"></button>
+<div style="background:#1a1817;border-top:1px solid #302c26;border-radius:20px 20px 0 0;padding:18px 20px 24px;display:flex;flex-direction:column;gap:12px">
+<div style="width:40px;height:4px;border-radius:2px;background:#3a352e;align-self:center"></div>
+<div style="font:600 17px Archivo,sans-serif">Dışa aktar</div>
+<sc-for list="{{ exports }}" as="e" hint-placeholder-count="5">
+<button onClick="{{ closeSheet }}" style="display:flex;align-items:center;gap:12px;text-align:left;background:#211e1b;border:1px solid #2f2b26;border-radius:12px;padding:12px 13px">
+<div style="width:36px;height:36px;border-radius:9px;background:#241f19;display:grid;place-items:center;font:600 10px 'IBM Plex Mono',monospace;color:#ffb224">{{ e.tag }}</div>
+<div style="flex:1">
+<div style="font:600 13.5px Archivo,sans-serif">{{ e.name }}</div>
+<div style="font:400 11px Archivo,sans-serif;color:#7d766d">{{ e.desc }}</div>
+</div>
+<div style="font:400 16px Archivo,sans-serif;color:#5f594f">&rsaquo;</div>
+</button>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ showNav }}" hint-placeholder-val="{{ true }}">
+<div style="position:absolute;left:0;right:0;bottom:0;padding:0 14px 14px">
+<div style="position:relative;display:flex;align-items:center;justify-content:space-between;background:rgba(26,24,23,.94);backdrop-filter:blur(14px);border:1px solid #2a2622;border-radius:18px;padding:9px 12px">
+<sc-for list="{{ navLeft }}" as="n" hint-placeholder-count="2">
+<button onClick="{{ n.on }}" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding:5px 0">
+<div style="width:18px;height:18px;border-radius:5px;background:{{ n.bg }}"></div>
+<span style="font:500 10px Archivo,sans-serif;color:{{ n.fg }}">{{ n.name }}</span>
+</button>
+</sc-for>
+<button onClick="{{ startRec }}" style="width:58px;height:58px;flex:none;border-radius:50%;background:#ffb224;display:grid;place-items:center;margin:-22px 4px 0;box-shadow:0 8px 24px rgba(255,178,36,.28)">
+<div style="width:17px;height:17px;border-radius:50%;background:#1a1200"></div>
+</button>
+<sc-for list="{{ navRight }}" as="n" hint-placeholder-count="2">
+<button onClick="{{ n.on }}" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding:5px 0">
+<div style="width:18px;height:18px;border-radius:5px;background:{{ n.bg }}"></div>
+<span style="font:500 10px Archivo,sans-serif;color:{{ n.fg }}">{{ n.name }}</span>
+</button>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+</div>
+</x-import>
+</div>
+
+<div id="1b" style="display:flex;flex-direction:column;gap:10px;flex:none">
+<div style="display:flex;align-items:baseline;gap:8px;font:400 11.5px Archivo,sans-serif;color:#8b847b"><a href="#1b" style="font:600 10.5px 'IBM Plex Mono',monospace;padding:3px 7px;background:#241f19;color:#ffb224;border-radius:5px">1b</a>Cesur: tab &ldquo;şerit&rdquo; olarak akar</div>
+<x-import component-from-global-scope="AndroidDevice" from="./android-frame.jsx" dark="{{ true }}" hint-size="412px,892px">
+<div style="height:100%;display:flex;flex-direction:column;background:#0d0c0b;color:#f4f1ea">
+<div style="padding:18px 20px 14px;display:flex;align-items:flex-end;justify-content:space-between">
+<div>
+<div style="font:600 22px/1.1 Archivo,sans-serif">Yağmurdan Önce</div>
+<div style="font:400 11.5px Archivo,sans-serif;color:#7d766d;margin-top:3px">şeridi kaydır &middot; parmakların akışı</div>
+</div>
+<div style="font:600 30px/1 'IBM Plex Mono',monospace;color:#ffb224">Am</div>
+</div>
+<div style="flex:1;display:flex;overflow:hidden;position:relative">
+<div style="width:62px;flex:none;display:flex;flex-direction:column;border-right:1px solid #1e1c19">
+<sc-for list="{{ ribbonChords }}" as="c" hint-placeholder-count="8">
+<div style="flex:1;display:flex;align-items:center;justify-content:flex-end;padding-right:11px;border-bottom:1px solid #1a1817;font:600 15px 'IBM Plex Mono',monospace;color:#ffb224">{{ c }}</div>
+</sc-for>
+</div>
+<div style="flex:1;display:flex;background:repeating-linear-gradient(90deg,transparent 0 calc(16.66% - 1px),#1e1c19 calc(16.66% - 1px),#1e1c19 16.66%)">
+<sc-for list="{{ ribbonStrings }}" as="s" hint-placeholder-count="6">
+<div style="flex:1;display:flex;flex-direction:column">
+<sc-for list="{{ s.steps }}" as="st" hint-placeholder-count="16">
+<div style="flex:1;display:grid;place-items:center">
+<sc-if value="{{ st.has }}">
+<div style="width:26px;height:26px;border-radius:50%;background:#ffb224;display:grid;place-items:center;font:600 12px 'IBM Plex Mono',monospace;color:#1a1200">{{ st.f }}</div>
+</sc-if>
+</div>
+</sc-for>
+</div>
+</sc-for>
+</div>
+<div style="position:absolute;left:62px;right:0;top:38%;height:2px;background:#ff6b4a"></div>
+</div>
+<div style="padding:14px 20px 20px;display:flex;align-items:center;gap:12px;border-top:1px solid #1e1c19">
+<div style="flex:1;font:400 11px/1.5 Archivo,sans-serif;color:#6b645b">Kırmızı çizgi şu an çalınan yer. Telleri dikey oku &mdash; gitara bakarken doğal.</div>
+<div style="width:56px;height:56px;flex:none;border-radius:50%;background:#ffb224;display:grid;place-items:center;font:400 18px Archivo,sans-serif;color:#1a1200">&#9654;</div>
+</div>
+</div>
+</x-import>
+</div>
+
+<div id="1c" style="display:flex;flex-direction:column;gap:10px;flex:none">
+<div style="display:flex;align-items:baseline;gap:8px;font:400 11.5px Archivo,sans-serif;color:#8b847b"><a href="#1c" style="font:600 10.5px 'IBM Plex Mono',monospace;padding:3px 7px;background:#241f19;color:#ffb224;border-radius:5px">1c</a>Cesur: defter = kaset rafı</div>
+<x-import component-from-global-scope="AndroidDevice" from="./android-frame.jsx" dark="{{ true }}" hint-size="412px,892px">
+<div style="height:100%;display:flex;flex-direction:column;background:#0d0c0b;color:#f4f1ea">
+<div style="padding:20px 20px 16px">
+<div style="font:500 10.5px 'IBM Plex Mono',monospace;letter-spacing:.16em;color:#6b645b">RAF &middot; 2026</div>
+<div style="font:700 30px/1.1 Archivo,sans-serif;margin-top:6px">41 fikir<br><span style="color:#6b645b">3 bitmiş şarkı</span></div>
+</div>
+<div style="flex:1;overflow:auto;padding:0 20px 20px;display:grid;grid-template-columns:1fr 1fr;gap:12px;align-content:start">
+<sc-for list="{{ shelf }}" as="s" hint-placeholder-count="8">
+<div style="border-radius:10px;background:#161413;border:1px solid #23201d;padding:13px;display:flex;flex-direction:column;justify-content:space-between;height:150px;overflow:hidden">
+<div style="display:flex;justify-content:space-between;align-items:flex-start">
+<div style="font:700 34px/1 'IBM Plex Mono',monospace;color:#ffb224">{{ s.key }}</div>
+<div style="font:400 9.5px 'IBM Plex Mono',monospace;color:#4f4941;text-align:right">{{ s.date }}<br>{{ s.dur }}</div>
+</div>
+<div style="height:26px;display:flex;align-items:center">{{ s.wave }}</div>
+<div>
+<div style="font:600 13px Archivo,sans-serif;line-height:1.25">{{ s.title }}</div>
+<div style="font:400 10px 'IBM Plex Mono',monospace;color:#6b645b;margin-top:3px">{{ s.state }}</div>
+</div>
+</div>
+</sc-for>
+</div>
+<div style="padding:0 20px 22px;display:flex;align-items:center;gap:12px">
+<div style="flex:1;height:52px;border-radius:100px;border:1px solid #23201d;background:#141211;display:flex;align-items:center;padding:0 18px;font:400 13px Archivo,sans-serif;color:#5f594f">Ton, tarih veya söz ara</div>
+<div style="width:52px;height:52px;flex:none;border-radius:50%;background:#ffb224;display:grid;place-items:center"><div style="width:16px;height:16px;border-radius:50%;background:#1a1200"></div></div>
+</div>
+</div>
+</x-import>
+</div>
+
+</div>
+
+<p style="margin:26px 0 0;font:400 12px/1.6 Archivo,sans-serif;color:#6b645b">Sırada deneyebilirsin: &ldquo;<a href="#1a">1a</a>&rsquo;nın tab ekranını <a href="#1b">1b</a>&rsquo;deki şerit gibi yap&rdquo; &middot; &ldquo;<a href="#1c">1c</a> rafını ana ekran yap&rdquo; &middot; &ldquo;akor önerilerine kulaklık ön dinleme ekle&rdquo; &middot; &ldquo;kayıt ekranını daha da sadeleştir&rdquo;</p>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;defaultTab&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;tab&quot;,&quot;nota&quot;,&quot;klavye&quot;],&quot;default&quot;:&quot;tab&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Tab&quot;},&quot;bpm&quot;:{&quot;editor&quot;:&quot;int&quot;,&quot;default&quot;:84,&quot;min&quot;:40,&quot;max&quot;:200,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Kayıt&quot;},&quot;quantize&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Stüdyo&quot;}}">
+class Component extends DCLogic {
+  state = {
+    screen: 'defter', view: null, sheet: null, set: 'orijinal',
+    rec: false, recT: 0, playing: false, ph: 0, filter: 'Hepsi',
+    mutes: {}, tool: 'kirp', inst: 'Pad', pad: null, key: null, draft: '', metro: true,
+  };
+
+  componentWillUnmount() { clearInterval(this._r); clearInterval(this._p); }
+
+  // ---- data ----
+  static SYS = [
+    ['................', '5...3...5...8...', '..5...5...7...5.', '................', '0.......0.......', '................'],
+    ['....7...........', '8...........5...', '..7...5...7.....', '..........5...5.', '................', '0.......3.......'],
+  ];
+  static LBL = ['e', 'B', 'G', 'D', 'A', 'E'];
+  static SETS = {
+    orijinal: { name: 'Orijinal', mood: 'tespit edilen', ch: ['Am', 'Am', 'F', 'F', 'C', 'G', 'Am', 'E7'] },
+    huzunlu: { name: 'Daha hüzünlü', mood: 'inen bas', ch: ['Am', 'Am/G', 'F', 'Fm6', 'C/E', 'Esus4', 'Am', 'E7'] },
+    acik: { name: 'Daha açık', mood: 'geniş, yumuşak', ch: ['Am7', 'Am7', 'Fmaj7', 'Fmaj7', 'Cadd9', 'G/B', 'Am7', 'E9'] },
+    jazz: { name: 'Daha jazz', mood: 'renkli gerilim', ch: ['Am9', 'Bø7', 'Fmaj9', 'B♭13', 'Cmaj7', 'G13', 'Am11', 'E7♯9'] },
+  };
+  static POS = [[1, 5], [2, 5], [1, 3], [2, 7], [1, 8], [4, 0], [0, 7]];
+  static NOTA = [8, 10, 8, 5, 6, 7, 4, 6, 8, 10, 7];
+  static TRACKS = [
+    { name: 'Gitar', inst: 'melodi', color: '#ffb224', on: '1111111111111111' },
+    { name: 'Pad', inst: 'atmosfer', color: 'rgba(255,178,36,.45)', on: '0011111111111111' },
+    { name: 'Yaylı', inst: 'oda kuarteti', color: 'rgba(255,178,36,.28)', on: '0000000011111100' },
+    { name: 'Bas', inst: 'kontrbas', color: '#6e6862', on: '1111000011110000' },
+  ];
+  static IDEAS = [
+    { key: 'Am', title: 'Yağmurdan Önce', meta: '2 gün önce · 3 katman', dur: '0:38', tags: ['TASLAK', 'TAB HAZIR', 'SÖZ VAR'], s: 1.2 },
+    { key: 'Em', title: 'İsimsiz fikir 12', meta: 'dün · mırıldanma', dur: '0:12', tags: ['SESLİ NOT'], s: 3.4 },
+    { key: 'C', title: 'Köprü denemesi', meta: '5 gün önce · gitar', dur: '1:04', tags: ['TASLAK', 'TAB HAZIR'], s: 5.1 },
+    { key: 'Dm', title: 'Sabah', meta: '12 Tem · 6 katman', dur: '2:11', tags: ['BİTMİŞ'], s: 7.7 },
+  ];
+  static SHELF = [
+    { key: 'Am', title: 'Yağmurdan Önce', date: '01.08', dur: '0:38', state: 'taslak', s: 1.2 },
+    { key: 'Em', title: 'İsimsiz 12', date: '02.08', dur: '0:12', state: 'sesli not', s: 3.4 },
+    { key: 'C', title: 'Köprü denemesi', date: '28.07', dur: '1:04', state: 'taslak', s: 5.1 },
+    { key: 'Dm', title: 'Sabah', date: '12.07', dur: '2:11', state: 'bitmiş', s: 7.7 },
+    { key: 'G', title: 'Vapur', date: '04.07', dur: '0:51', state: 'taslak', s: 2.3 },
+    { key: 'F#m', title: 'Kar', date: '19.06', dur: '1:37', state: 'bitmiş', s: 9.1 },
+  ];
+
+  wave(seed, n, h, color, w, gap, anim) {
+    const bars = [];
+    for (let i = 0; i < n; i++) {
+      const v = 0.18 + 0.82 * Math.abs(Math.sin(i * 0.71 + seed) * Math.cos(i * 0.24 + seed * 1.7));
+      const st = { width: w, height: Math.max(2, Math.round(v * h)), borderRadius: w / 2, background: color, flex: 'none' };
+      if (anim) { st.animation = 'omWave ' + (760 + (i % 5) * 90) + 'ms ' + (i * 38) + 'ms ease-in-out infinite alternate'; st.height = h; }
+      bars.push(React.createElement('div', { key: i, style: st }));
+    }
+    return React.createElement('div', { style: { display: 'flex', alignItems: 'center', gap, height: h } }, bars);
+  }
+
+  chip(active) {
+    return active
+      ? { bg: '#ffb224', fg: '#1a1200', bd: '#ffb224' }
+      : { bg: '#1a1817', fg: '#a09a90', bd: '#2f2b26' };
+  }
+
+  syl(t) { return (t.toLowerCase().match(/[aeıioöuü]/g) || []).length; }
+
+  go = (screen) => this.setState({ screen, sheet: null });
+  startRec = () => {
+    clearInterval(this._r);
+    this.setState({ screen: 'kayit', sheet: null, rec: true, recT: 0 });
+    this._r = setInterval(() => this.setState(s => ({ recT: s.recT + 0.1 })), 100);
+  };
+  stopRec = () => { clearInterval(this._r); this.setState({ rec: false, screen: 'tab' }); };
+  togglePlay = () => {
+    if (this.state.playing) { clearInterval(this._p); this.setState({ playing: false }); return; }
+    this.setState({ playing: true });
+    this._p = setInterval(() => this.setState(s => (s.ph >= 100 ? (clearInterval(this._p), { playing: false, ph: 0 }) : { ph: s.ph + 1.2 })), 90);
+  };
+
+  renderVals() {
+    const S = this.state, C = Component;
+    const view = S.view || this.props.defaultTab || 'tab';
+    const set = C.SETS[S.set];
+
+    const tabSystems = C.SYS.map((rows, si) => ({
+      key: si,
+      bars: [1, 2, 3, 4].map(n => 'ölçü ' + (si * 4 + n)),
+      rows: rows.map((r, ri) => ({
+        key: ri, label: C.LBL[ri],
+        cells: r.split('').map((ch, ci) => ({ key: ci, has: ch !== '.', f: ch === '.' ? '' : ch })),
+      })),
+    }));
+
+    const posMap = {};
+    C.POS.forEach(([s, f]) => { posMap[s + ':' + f] = true; });
+    const fbRows = C.LBL.map((l, ri) => ({
+      key: ri,
+      cells: Array.from({ length: 13 }, (_, f) => ({ key: f, on: !!posMap[ri + ':' + f], fret: f })),
+    }));
+
+    const notaCols = C.NOTA.map((sl, ci) => ({
+      key: ci,
+      slots: Array.from({ length: 13 }, (_, i) => ({ key: i, line: i > 1 && i < 11 && i % 2 === 0, note: i === sl })),
+    }));
+
+    const tracks = C.TRACKS.map((t, i) => {
+      const muted = !!S.mutes[t.name];
+      return {
+        key: i, name: t.name, inst: t.inst,
+        color: muted ? '#2f2b26' : t.color,
+        labelFg: muted ? '#5f594f' : '#f4f1ea',
+        toggle: () => this.setState(s => ({ mutes: { ...s.mutes, [t.name]: !s.mutes[t.name] } })),
+        cells: t.on.split('').map((c, ci) => ({ key: ci, on: c === '1' })),
+      };
+    });
+
+    const notes = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'A', 'B', 'C', 'D', 'E'];
+    const degs = ['1', '2', '♭3', '4', '5', '♭6', '♭7', '8', '9', '10', '11', '12'];
+    const pads = notes.map((n, i) => {
+      const on = S.pad === i;
+      return {
+        key: i, note: n, deg: degs[i],
+        bg: on ? '#ffb224' : '#1a1817', bd: on ? '#ffb224' : '#2f2b26', fg: on ? '#1a1200' : '#f4f1ea',
+        on: () => this.setState({ pad: i }),
+      };
+    });
+
+    const kdef = [['A', 0], ['A♯', 1], ['B', 0], ['C', 0], ['C♯', 1], ['D', 0], ['D♯', 1], ['E', 0], ['F', 0], ['F♯', 1], ['G', 0], ['G♯', 1], ['A', 0], ['B', 0]];
+    const inScale = { A: 1, B: 1, C: 1, D: 1, E: 1, F: 1, G: 1 };
+    const keys = kdef.map(([n, black], i) => {
+      const sel = S.key === i, ok = !!inScale[n];
+      return {
+        key: i, label: black ? '' : n, flex: black ? 0.62 : 1,
+        bg: sel ? '#ffb224' : black ? '#141211' : ok ? '#efe9df' : '#6b645b',
+        fg: sel ? '#1a1200' : '#4f4941',
+        on: () => this.setState({ key: i }),
+      };
+    });
+
+    const lyricLines = [
+      { chords: 'Am            F', text: 'Yağmurdan önce bir ses duydum' },
+      { chords: 'C          G', text: 'çatıda değil, içimde' },
+      { chords: 'Am              F', text: 'sözü sonra buldum, önce melodi' },
+      { chords: 'E7', text: 'sen gitmeden' },
+    ].map((l, i) => ({ key: i, chords: l.chords, text: l.text, syl: this.syl(l.text) }));
+
+    const ribbonStrings = C.SYS[0].map((r, ri) => ({
+      key: ri, steps: r.split('').map((ch, ci) => ({ key: ci, has: ch !== '.', f: ch === '.' ? '' : ch })),
+    }));
+
+    const nav = (id, name) => ({
+      key: id, name, on: () => this.go(id),
+      bg: S.screen === id ? '#ffb224' : '#453f38',
+      fg: S.screen === id ? '#ffb224' : '#7d766d',
+    });
+
+    return {
+      isDefter: S.screen === 'defter', isKayit: S.screen === 'kayit', isTab: S.screen === 'tab',
+      isKatman: S.screen === 'katman', isPad: S.screen === 'pad', isSoz: S.screen === 'soz',
+      showNav: S.screen !== 'kayit',
+      viewTab: view === 'tab', viewNota: view === 'nota', viewFret: view === 'klavye',
+      sheetChords: S.sheet === 'chords', sheetExport: S.sheet === 'export',
+
+      goDefter: () => this.go('defter'), goTab: () => this.go('tab'),
+      goKatman: () => this.go('katman'), goPad: () => this.go('pad'),
+      startRec: this.startRec, stopRec: this.stopRec, togglePlay: this.togglePlay,
+      openChords: () => this.setState({ sheet: 'chords' }), openExport: () => this.setState({ sheet: 'export' }),
+      closeSheet: () => this.setState({ sheet: null }), noop: () => {},
+      toggleMetro: () => this.setState(s => ({ metro: !s.metro })),
+
+      filters: ['Hepsi', 'Taslak', 'Bitmiş', 'Sesli not'].map(f => ({
+        key: f, name: f, on: () => this.setState({ filter: f }), ...this.chip(S.filter === f),
+      })),
+      ideas: C.IDEAS.filter(i => S.filter === 'Hepsi'
+        || (S.filter === 'Taslak' && i.tags.includes('TASLAK'))
+        || (S.filter === 'Bitmiş' && i.tags.includes('BİTMİŞ'))
+        || (S.filter === 'Sesli not' && i.tags.includes('SESLİ NOT'))
+      ).map(i => ({
+        key: i.title, ...i, open: () => this.go('tab'),
+        wave: this.wave(i.s, 46, 26, i.title === 'Yağmurdan Önce' ? '#ffb224' : '#453f38', 3, 2, false),
+      })),
+
+      tabViews: [['tab', 'Tab'], ['nota', 'Nota'], ['klavye', 'Klavye']].map(([id, name]) => ({
+        key: id, name, on: () => this.setState({ view: id }),
+        bg: view === id ? '#ffb224' : 'transparent', fg: view === id ? '#1a1200' : '#8b847b',
+      })),
+      chordMap: set.ch.map((name, i) => ({ key: i, name, n: i + 1 })),
+      chordSetName: set.name,
+      chordSets: Object.keys(C.SETS).map(k => {
+        const s = C.SETS[k], act = S.set === k;
+        return {
+          key: k, name: s.name, mood: s.mood, line: s.ch.join('  '),
+          on: () => this.setState({ set: k, sheet: null }),
+          bg: act ? '#241f19' : '#211e1b', bd: act ? '#ffb224' : '#2f2b26', fg: act ? '#ffb224' : '#f4f1ea',
+        };
+      }),
+      tabSystems, fbRows, notaCols, tracks, pads, keys, lyricLines, ribbonStrings,
+      ribbonChords: set.ch,
+      shelf: C.SHELF.map(s => ({ key: s.title, ...s, wave: this.wave(s.s, 22, 22, '#3a352e', 3, 2, false) })),
+      ruler: [1, 2, 3, 4, 5, 6, 7, 8].map(n => 'ö' + n),
+      tools: [['kirp', 'Kırp'], ['quantize', 'Quantize'], ['loop', 'Loop'], ['sil', 'Sil']].map(([id, name]) => ({
+        key: id, name, on: () => this.setState({ tool: id }),
+        ...(S.tool === id ? { bg: '#241f19', fg: '#ffb224', bd: '#3b3226' } : { bg: '#211e1b', fg: '#a09a90', bd: '#2f2b26' }),
+      })),
+      insts: ['Pad', 'Yaylı', 'Piyano', 'Bas', 'Vurmalı'].map(n => ({
+        key: n, name: n, on: () => this.setState({ inst: n }), ...this.chip(S.inst === n),
+      })),
+      exports: [
+        { key: 'pdf', tag: 'PDF', name: 'Tab + akorlar', desc: 'Yazdırmaya hazır tek sayfa' },
+        { key: 'gp', tag: 'GP', name: 'Guitar Pro', desc: 'Düzenlenebilir .gp dosyası' },
+        { key: 'midi', tag: 'MID', name: 'MIDI', desc: 'Tüm katmanlar ayrı kanal' },
+        { key: 'wav', tag: 'WAV', name: 'Ses kaydı', desc: 'Mixdown, 48 kHz' },
+        { key: 'link', tag: '↗', name: 'Bağlantı', desc: 'Dinlensin, yorum bırakılsın' },
+      ],
+      navLeft: [nav('defter', 'Defter'), nav('tab', 'Tab')],
+      navRight: [nav('katman', 'Stüdyo'), nav('soz', 'Söz')],
+
+      recTime: (() => {
+        const t = S.recT, m = Math.floor(t / 60), s = Math.floor(t % 60);
+        return m + ':' + String(s).padStart(2, '0') + '.' + Math.floor((t * 10) % 10);
+      })(),
+      liveWave: this.wave(2.4, 42, 96, '#ffb224', 4, 4, true),
+      bpm: this.props.bpm ?? 84,
+      metroFg: S.metro ? '#ffb224' : '#5f594f',
+      playLabel: S.playing ? 'Duraklat' : 'Çal',
+      playheadLeft: 'calc(88px + ' + S.ph + '% * 0.72)',
+      posLabel: 'ö' + (1 + Math.floor(S.ph / 12.5)),
+      draft: S.draft, draftSyl: this.syl(S.draft),
+      setDraft: (e) => this.setState({ draft: e.target.value }),
+    };
+  }
+}
+</script>
+</body>
+</html>

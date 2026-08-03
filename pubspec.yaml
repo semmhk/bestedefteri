@@ -1,0 +1,59 @@
+name: beste_defteri
+description: Melodiyi kaydet, tabını çıkar. Offline-first gitar besteci defteri.
+publish_to: 'none'
+version: 0.1.0+1
+
+environment:
+  sdk: '>=3.4.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # --- Ses ---
+  # Mikrofon kaydı. Ham PCM stream verebilmesi kritik.
+  record: ^5.1.2
+  # Kayıt çalma (dalga formu önizlemesi için)
+  just_audio: ^0.9.40
+
+  # --- Depolama (tamamen yerel, sunucu YOK) ---
+  drift: ^2.18.0
+  sqlite3_flutter_libs: ^0.5.20
+  path_provider: ^2.1.3
+  path: ^1.9.0
+
+  # --- İzinler ---
+  permission_handler: ^11.3.1
+
+  # --- PDF çıktı ---
+  pdf: ^3.11.0
+  printing: ^5.13.0
+  share_plus: ^9.0.0
+
+  # --- Durum yönetimi ---
+  flutter_riverpod: ^2.5.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+  drift_dev: ^2.18.0
+  build_runner: ^2.4.11
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/soundfonts/
+  fonts:
+    - family: Archivo
+      fonts:
+        - asset: assets/fonts/Archivo-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Archivo-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/Archivo-Bold.ttf
+          weight: 700
+
+# NOT: Paket sürümleri Mayıs 2026 itibarıyla yazıldı ve eskimiş olabilir.
+# `flutter pub outdated` çalıştırıp güncelle. Özellikle `record` paketinin
+# ham PCM stream API'si sürümler arasında değişiyor — dokümantasyonu kontrol et.
