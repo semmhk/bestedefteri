@@ -9,6 +9,9 @@ class RecordingRepository {
 
   RecordingRepository(this._db);
 
+  Value<T> _val<T>(T? value) =>
+      value == null ? const Value.absent() : Value(value);
+
   /// Watch all recordings ordered by creation date descending
   Stream<List<Recording>> watchAllRecordings() {
     return (_db.select(_db.recordings)
@@ -50,16 +53,17 @@ class RecordingRepository {
             filePath: filePath,
             durationMs: durationMs,
             source: source,
-            keyRoot: Value(keyRoot),
-            scaleMode: Value(scaleMode),
-            bpm: Value(bpm),
-            notesJson: Value(notesJson),
+            keyRoot: _val(keyRoot),
+            scaleMode: _val(scaleMode),
+            bpm: _val(bpm),
+            notesJson: _val(notesJson),
             createdAt: DateTime.now(),
           ),
         );
   }
 
-  /// Update notesJson, bpm, title, key, scale for a recording
+  /// Update notesJson, bpm, title, key, scale for a recording.
+  /// Null values use Value.absent() so existing DB columns are preserved!
   Future<bool> updateRecordingNotes(
     int id, {
     required String notesJson,
@@ -72,9 +76,9 @@ class RecordingRepository {
         .write(
       RecordingsCompanion(
         notesJson: Value(notesJson),
-        bpm: Value(bpm),
-        keyRoot: Value(keyRoot),
-        scaleMode: Value(scaleMode),
+        bpm: _val(bpm),
+        keyRoot: _val(keyRoot),
+        scaleMode: _val(scaleMode),
       ),
     );
     return updatedRows > 0;

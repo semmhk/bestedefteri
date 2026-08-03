@@ -3,6 +3,7 @@ import 'package:beste_defteri/core/tab/guitar.dart';
 import 'package:beste_defteri/core/tab/tab_arranger.dart';
 import 'package:beste_defteri/data/db/app_database.dart';
 import 'package:beste_defteri/data/mappers/note_mapper.dart';
+import 'package:beste_defteri/data/repositories/recording_repository.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -46,6 +47,33 @@ void main() {
 
     test('can create database connection instance', () {
       expect(db.schemaVersion, 1);
+    });
+
+    test('updating only notesJson preserves bpm, keyRoot and scaleMode (regression test)', () async {
+      final repo = RecordingRepository(db);
+      final recId = await repo.insertRecording(
+        title: 'Test Melodi',
+        filePath: 'test.wav',
+        durationMs: 5000,
+        source: 'gitar',
+        bpm: 120.0,
+        keyRoot: 9,
+        scaleMode: 'min',
+        notesJson: '[{"midi":60}]',
+      );
+
+      // Update ONLY notesJson (bpm, keyRoot, scaleMode are null / omitted)
+      await repo.updateRecordingNotes(
+        recId,
+        notesJson: '[{"midi":62}]',
+      );
+
+      final updated = await repo.getRecordingById(recId);
+      expect(updated, isNotNull);
+      expect(updated!.bpm, 120.0, reason: 'BPM set edilmiş değeri korumalıydı');
+      expect(updated.keyRoot, 9, reason: 'keyRoot set edilmiş değeri korumalıydı');
+      expect(updated.scaleMode, 'min', reason: 'scaleMode set edilmiş değeri korumalıydı');
+      expect(updated.notesJson, '[{"midi":62}]');
     });
   });
 }

@@ -10,12 +10,15 @@ Gitarda bulduğun melodiyi kaydet, tabını çıkar. Tamamen offline-first, sunu
 - **Isolate Tabanlı Arka Plan İşleme**: Ses işleme pipeline'ı (`TranscriptionPipeline.run()`) Flutter UI thread'ini asla bloklamaz, Isolate (`compute()`) üzerinde ilerleme göstergesiyle çalışır.
 - **Tab Düzenleme & Düzeltme (Ekran 5)**: Notaya veya hücreye dokunarak perde değiştirme (0-15), yarım ses (+1/-1) ve oktav (+12/-12) kaydırma, nota silme/ekleme, geri al (undo) yığını. Değişiklikler anında `notesJson` formatında veritabanına kaydedilir.
 - **Akor Önerileri**: Tona ve melodiye göre 3 farklı ruh halinde (Sade, Daha açık, Daha hüzünlü) uyumlu akor dizilimi önerileri.
-- **Pad Modu (Ekran 7)**: Gam kilitli (Majör, Doğal minör, Dorian, Frigyen, Lidyen, vb.) dokunmatik nota pad'leri. ~12 ms dokunma-ses gecikmesi ile doğrudan cihazda sentezlenmiş ses sesletimi ve pad kaydı desteği.
+- **Pad Modu (Ekran 7)**: Gam kilitli (Majör, Doğal minör, Dorian, Frigyen, Lidyen, vb.) dokunmatik nota pad'leri. Doğrudan cihazda sentezlenmiş ses sesletimi ve pad kaydı desteği.
 - **Dışa Aktarma (PDF & MusicXML)**: Tabları yazdırılabilir PDF belgesine dönüştürür ve Guitar Pro / MuseScore ile tam uyumlu MusicXML (`.musicxml`) formatında dışa aktarır.
 
 ---
 
 ## Çalıştırma & Derleme
+
+> [!IMPORTANT]
+> `lib/data/db/app_database.g.dart` veritabanı kodları `.gitignore` içerisindedir. Projeyi klonlayanların derlemeden önce `dart run build_runner build` komutunu çalıştırması **şarttır**.
 
 ### Gereksinimler
 - Flutter SDK 3.24.0+ (veya üzeri)
@@ -26,7 +29,7 @@ Gitarda bulduğun melodiyi kaydet, tabını çıkar. Tamamen offline-first, sunu
 flutter pub get
 ```
 
-### Kod Üretimi (Drift DB)
+### Kod Üretimi (ZORUNLU - Drift DB)
 ```bash
 dart run build_runner build --delete-conflicting-outputs
 ```
