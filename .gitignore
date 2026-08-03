@@ -8,3 +8,4 @@ ios/Pods/
 android/.gradle/
 *.g.dart
 *.wav
+sqlite3.dll

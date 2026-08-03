@@ -22,7 +22,7 @@ class Recordings extends Table {
 
 @DriftDatabase(tables: [Recordings])
 class AppDatabase extends _$AppDatabase {
-  AppDatabase() : super(_openConnection());
+  AppDatabase([QueryExecutor? e]) : super(e ?? _openConnection());
 
   @override
   int get schemaVersion => 1;

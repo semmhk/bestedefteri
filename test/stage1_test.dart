@@ -1,13 +1,29 @@
+import 'dart:ffi';
+import 'dart:io';
+
 import 'package:beste_defteri/core/music/note.dart';
 import 'package:beste_defteri/core/tab/guitar.dart';
 import 'package:beste_defteri/core/tab/tab_arranger.dart';
 import 'package:beste_defteri/data/db/app_database.dart';
 import 'package:beste_defteri/data/mappers/note_mapper.dart';
 import 'package:beste_defteri/data/repositories/recording_repository.dart';
+import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:path/path.dart' as p;
+import 'package:sqlite3/open.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+
+  if (Platform.isWindows) {
+    open.overrideFor(OperatingSystem.windows, () {
+      final dllFile = File(p.join(Directory.current.path, 'sqlite3.dll'));
+      if (dllFile.existsSync()) {
+        return DynamicLibrary.open(dllFile.path);
+      }
+      return DynamicLibrary.open('sqlite3.dll');
+    });
+  }
 
   group('NoteMapper', () {
     test('serializes and deserializes DetectedNote correctly', () {
@@ -44,7 +60,11 @@ void main() {
     late AppDatabase db;
 
     setUp(() {
-      db = AppDatabase();
+      db = AppDatabase(NativeDatabase.memory());
+    });
+
+    tearDown(() async {
+      await db.close();
     });
 
     test('can create database connection instance', () {
